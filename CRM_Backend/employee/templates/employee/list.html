@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee List</title>
+  <style>
+.table {
+    overflow: auto;
+    width: 80%;
+    margin: 20vh auto;
+}
+
+.table table {
+    border: 1px solid #dededf;
+    height: 100%;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    border-spacing: 1px;
+    text-align: left;
+}
+
+.table caption {
+    caption-side: top;
+    text-align: left;
+}
+
+.table th {
+    border: 1px solid #dededf;
+    background-color: #eceff1;
+    color: #000000;
+    padding: 5px;
+}
+
+.table td {
+    border: 1px solid #dededf;
+    background-color: #ffffff;
+    color: #000000;
+    padding: 5px;
+}
+.table input {
+    border: 2px solid #dededf;
+    width: 100%;
+}
+
+.table caption {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+</style>
+</head>
+<body>
+  <div class="table" role="region" tabindex="0">
+<table>
+    <caption>Employee List</caption>
+    <form method="GET" action="">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by name"
+        value="{{ search_query }}"
+    >
+    <button type="submit">Search</button>&nbsp;&nbsp;
+
+    <a href="{% url 'employee-list' %}">Clear</a>&nbsp;&nbsp;
+</form>
+    <thead>
+        <tr>
+            <th>Employee ID</th>
+            <th>First Name</th>
+            <th>Middle Name</th>
+            <th>Last Name</th>
+            <th>Salary</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+      {% if employees %}
+      {% for emp in employees %}
+      <tr>
+        <td>{{emp.employee_id}}</td>
+        <td><a href="{% url 'update-employee' emp.pk %}">{{emp.first_name}}</a></td>
+        <td>{{emp.middle_name}}</td>
+        <td>{{emp.last_name}}</td>
+        <td>{{emp.salary}}</td>
+        <td><a href="{% url 'delete-employee' emp.pk %}">Delete</a></td>
+      </tr>
+      {% endfor %}
+      {% else %}
+        <tr>
+          <td>No data to show</td>
+        </tr>
+      {% endif %}
+    </tbody>
+    <tfoot>
+      <a href="{% url 'create-employee' %}">Create New Employee</a>&nbsp;&nbsp;
+      <a href="{% url 'Register' %}">Register User</a>&nbsp;&nbsp;
+      {% if username %}
+      <span>Hello {{username}}</span>&nbsp;
+      <a href="{% url 'Logout' %}">Logout</a>&nbsp;&nbsp;
+      {% else %}
+      <a href="{% url 'Login' %}">Login</a>&nbsp;&nbsp;
+      <a href="{% url 'Logout' %}">Logout</a>&nbsp;&nbsp;
+      {% endif %}
+    </tfoot>
+   
+  </table>
+</body>
+</html>
